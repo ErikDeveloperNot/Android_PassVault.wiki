@@ -26,6 +26,10 @@ The settings screen allows custom configuration of the Passvault application. Th
   * There are two ways to synchronize accounts to other devices or a desktop version, either through a free synchronization service that will require an account to be setup, or through your own sync gateway setup. Details of setting up synchronization options care outlined in the [synchronization section](#synchronization).  
 
 ### Password Generator  
+The default password constraints are to allow all lowercase, uppercase, digits, and special characters ['?', '@', '_', '$', '&', '!', '_', '*']. Passwords can be the length of 8, 16, 24, 32, and 64 with 32 being the default. When changing the default constraints from the settings menu these settings will be used as the default for all new accounts created, and updating passwords on existing accounts. From the 'Add account' and 'Update account' screen there is also an option to override the current default constraints for that one particular account only.  
+  
+Note the way passwords are generated is to use at least one instance of each configured constraint. So if the defaults are kept and password of length 32 will be created and will contain at least 1 lowercase, 1 uppercase, 1 digit, and 1 special character.
+
 
 ### Synchronization  
 
