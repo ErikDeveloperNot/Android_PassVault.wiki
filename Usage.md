@@ -32,5 +32,27 @@ Note the way passwords are generated is to use at least one instance of each con
 
 
 ### Synchronization  
-
+Synchronization is a means to copy accounts between multiple Android devices and the passvault [[desktop application|https://github.com/ErikDeveloperNot/Passvault]]. When synchronization happens any accounts that have been added/deleted/modified since the last sync are copied up to the server, and any new changes on the server side are pulled down to the device. This will update the device with any other changes made on other devices. Synchronization is a manual process started from the main menu under the 'sync accounts' option. Each time an account is created or modified a timestamp field is updated with the current timestamp from the device it is running on. If two devices update the same account and each synchronize their changes with the server, when each device pulls down the other devices update it will compare the timestamp of when it made a change to the account with the timestamp of the other devices update. The update with the latest timestamp will become the current version and other version will be deleted. Password are stored and synced in encrypted form based of the encryption key created from the password entered at app startup. This secures the password content.  
+  
+Note the same password for passvault needs to be used on each device that syncs accounts between each other, see [[known issues|Known Issues]].  
+  
+There are two options for setting up synchronization from settings.  
+* free service
+* personal service  
+  
+**Personal Service** requires the setup of your own [[Couchbase Sync Gateway|https://developer.couchbase.com/documentation/mobile/current/guides/sync-gateway/index.html]]. Instructions for settings this up are beyond the scope of this document and the latest instructions from the Couchbase site should be used.  
+  
+Once a personal Sync Gateway is setup, click on the 'personal sync server' options tab in the Sync Gateway options menu. This allows to enter the needed connection information configured on the Sync Gateway.
+  
+**Free Service** requires setting up an account which is done from the Settings menu.  
+1. click on the 'Sync Gateway Options' from the settings menu
+2. verify the 'free sync service' tab is selected.
+3. enter your an email address and password. _This password should be different then the one used when logging into the Passvault application._
+4. if this is a new account click 'create'. Assuming no account with the same password exists and account will be created on the free service and Passvault will be configured to use it. If an account has already be configured from another device and the goal is to sync those accounts down to this device, then click 'configure' after entering the email/password of the existing free service account. This will configure this device to use that same account. Assuming the correct email/password for an existing account were entered when the device syncs it should pull down all the accounts that have already been synced up from the other device(s).  
+  
+Once an account is configured on the device the options on the 'free sync service' tab will change from create/configure to delete/remove. These options are used to remove the free service account from the device. The difference between the two is remove will simply remove the configuration from the device, but the free service account will remain on the server so other devices can continue to use it. If delete is clicked instead this will not only remove the configuration from the local device but will also delete the free service account on the server.  
+  
+Note, neither delete nor remove will actually delete accounts on the local device.  
+  
+What the free service is not. The free service is not a long term storage of your accounts. In fact accounts maybe deleted at any time and there is no guarantee of when the free service will be up as it runs on a free limited tier of a cloud provider.
 
