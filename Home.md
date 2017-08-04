@@ -7,3 +7,6 @@ Home of [Passvault Password Generator Android App](https://play.google.com/store
 * Password synchronization is done over SSL with the free synchronization service.
 
 [[Usage|Usage]]
+[[Known Issues|Known Issues]]
+[[Work Arounds|Work Arounds]]
+
