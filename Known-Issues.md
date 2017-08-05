@@ -1,6 +1,6 @@
 # Known Issues
 ---
-[Different Encryption Keys](#different-encryption-keys) 
+[Different Encryption Keys](#different-encryption-keys)  
 [Current/Previous Passwords](#current-previous-passwords)
 
 ### Different Encryption Keys  
